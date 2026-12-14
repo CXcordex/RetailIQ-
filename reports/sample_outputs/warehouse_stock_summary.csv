@@ -1,0 +1,11 @@
+warehouse_id,warehouse_code,warehouse_name,region,sku_count,total_units_on_hand,total_units_reserved,total_units_available,out_of_stock_skus,low_stock_skus,inventory_cost_value,inventory_retail_value
+10,WH-WE-02,Seattle Pacific Center,West,2000,415650,0,415650,80,160,95107229.23,169031251.55
+5,WH-MW-01,Chicago Midwest Hub,Midwest,2000,413805,0,413805,80,160,93171916.78,165574247.90
+8,WH-SW-02,Phoenix Desert Depot,Southwest,2000,415530,0,415530,80,160,93031775.19,165702861.23
+7,WH-SW-01,Dallas Southwest Hub,Southwest,2000,413985,0,413985,80,160,92743393.37,165017611.88
+9,WH-WE-01,Los Angeles West Hub,West,2000,414400,0,414400,80,160,92631410.35,164379964.52
+6,WH-MW-02,Columbus Distribution Center,Midwest,2000,414230,0,414230,80,160,92545971.46,164305091.94
+1,WH-NE-01,Newark Fulfillment Hub,Northeast,2000,414380,0,414380,80,160,92345364.20,164066885.57
+3,WH-SE-01,Atlanta Southeast Hub,Southeast,2000,413930,0,413930,80,160,92269988.33,163947308.20
+4,WH-SE-02,Miami Coastal Center,Southeast,2000,413590,0,413590,80,160,91756506.59,162417082.90
+2,WH-NE-02,Boston Regional Depot,Northeast,2000,413090,0,413090,80,160,91120560.90,161741632.31
