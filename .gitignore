@@ -1,0 +1,24 @@
+# Environment & secrets
+.env
+*.env.local
+pgadmin_data/
+
+# PostgreSQL data & dumps
+postgres_data/
+*.sql.gz
+*.dump
+*.bak
+*.tar
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Logs & temporary outputs
+*.log
+tmp/
+temp/

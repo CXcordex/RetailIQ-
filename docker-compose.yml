@@ -1,0 +1,61 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: retailiq-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-retailiq}
+      POSTGRES_USER: ${POSTGRES_USER:-retailiq_owner}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_strong_password}
+      DATASET_PROFILE: ${DATASET_PROFILE:-large}
+      SEED_RANDOM_SEED: ${SEED_RANDOM_SEED:-0.42}
+      RETAIL_ADMIN_PASSWORD: ${RETAIL_ADMIN_PASSWORD:-change_me_admin_pw}
+      RETAIL_ANALYST_PASSWORD: ${RETAIL_ANALYST_PASSWORD:-change_me_analyst_pw}
+      INVENTORY_MANAGER_PASSWORD: ${INVENTORY_MANAGER_PASSWORD:-change_me_inventory_pw}
+      FINANCE_MANAGER_PASSWORD: ${FINANCE_MANAGER_PASSWORD:-change_me_finance_pw}
+      RETAIL_READONLY_PASSWORD: ${RETAIL_READONLY_PASSWORD:-change_me_readonly_pw}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - retailiq_pg_data:/var/lib/postgresql/data
+      - ./database:/retailiq/database:ro
+      - ./scripts/init_db.sh:/docker-entrypoint-initdb.d/00_init.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-retailiq_owner} -d ${POSTGRES_DB:-retailiq}"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+      start_period: 10s
+    command:
+      - "postgres"
+      - "-c"
+      - "shared_buffers=256MB"
+      - "-c"
+      - "work_mem=16MB"
+      - "-c"
+      - "maintenance_work_mem=128MB"
+      - "-c"
+      - "max_parallel_workers_per_gather=2"
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: retailiq-pgadmin
+    profiles: ["tools"]
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:-admin@retailiq.local}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:-change_me_pgadmin_pw}
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+    ports:
+      - "127.0.0.1:${PGADMIN_PORT:-5050}:80"
+    volumes:
+      - retailiq_pgadmin_data:/var/lib/pgadmin
+
+volumes:
+  retailiq_pg_data:
+    name: retailiq_pg_data
+  retailiq_pgadmin_data:
+    name: retailiq_pgadmin_data

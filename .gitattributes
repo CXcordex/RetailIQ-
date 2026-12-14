@@ -1,0 +1,10 @@
+# Enforce LF line endings for shell scripts and SQL files
+*.sh text eol=lf
+*.sql text eol=lf
+*.ps1 text eol=crlf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# Ensure GitHub Linguist recognizes SQL properly
+*.sql linguist-language=SQL
