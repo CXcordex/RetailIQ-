@@ -30,6 +30,10 @@ $composeArgs += @("up", "-d")
 
 Write-Host "[RetailIQ] Starting PostgreSQL 17 (profile=$Profile)..." -ForegroundColor Cyan
 & docker @composeArgs
+if ($LASTEXITCODE -ne 0) {
+    Write-Error "[RetailIQ] docker compose up failed. If port 5432 is already in use by local PostgreSQL, set POSTGRES_PORT=5433 in .env."
+    exit 1
+}
 
 Write-Host "[RetailIQ] Waiting for PostgreSQL healthcheck & initialization..." -ForegroundColor Cyan
 $maxWait = 120
